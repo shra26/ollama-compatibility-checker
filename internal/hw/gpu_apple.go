@@ -70,7 +70,7 @@ func buildAppleSilicon(chip string, ramBytes uint64) ([]GPU, []string) {
 	}
 	g.FreeVRAMBytes = g.VRAMBytes
 	var warns []string
-	bw, ok := LookupAppleBandwidth(chip)
+	bw, ok := LookupAppleBandwidth(chip, ramBytes)
 	if !ok {
 		bw = appleFallbackBandwidthGBs
 		g.BandwidthLowConfidence = true

@@ -677,7 +677,7 @@
 - family: granite4
   name: "Granite 4.0 H Tiny 7B-A1B (MoE)"
   params_b: 7
-  active_params_b: 1
+  active_params_b: 1.5  # effective size from GGUF tensor bytes (21.6% read per token); the card's 1B understates it
   quality: 54
   quality_source: "maintainer-curated estimate, 2026-11-17; provisional, newer than the maintainer's benchmark data"
   tags:
@@ -769,7 +769,7 @@
 - family: lfm2.5
   name: "LFM2.5 8B-A1B (MoE)"
   params_b: 8.3
-  active_params_b: 1
+  active_params_b: 1.7  # effective size from GGUF tensor bytes (20.7% read per token); the name's 1B understates it
   quality: 60
   quality_source: "maintainer-curated estimate, 2026-11-17; provisional, newer than the maintainer's benchmark data"
   tasks: [reasoning]

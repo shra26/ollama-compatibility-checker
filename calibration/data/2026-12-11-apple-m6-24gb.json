@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "tool_version": "dev",
+  "ollama_version": "0.40.21",
+  "os": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M6",
+  "ram_bytes": 25769803776,
+  "ram_bandwidth_gbs": 170,
+  "unified_memory": true,
+  "gpu": {
+    "vendor": "apple",
+    "name": "Apple M6",
+    "backend": "metal",
+    "vram_bytes": 17008070492,
+    "bandwidth_gbs": 170,
+    "bandwidth_low_confidence": false
+  },
+  "runs": [
+    {
+      "tag": "granite4:7b-a1b-h",
+      "size_bytes": 4230976352,
+      "active_ratio": 0.21428571428571427,
+      "ctx": 8192,
+      "est_tok_s": 106.50339208828868,
+      "measured_tok_s": 88.6386590070788,
+      "prefill_tok_s": 3799.638570965201,
+      "est_gpu_fraction": 1,
+      "measured_gpu_fraction": 1
+    },
+    {
+      "tag": "qwen3:30b-a3b-thinking-2507-q4_K_M",
+      "size_bytes": 18556685856,
+      "active_ratio": 0.10819672131147541,
+      "ctx": 8192,
+      "est_tok_s": 47.702800923746324,
+      "measured_tok_s": 56.98421715260551,
+      "prefill_tok_s": 3155.858698971801,
+      "est_gpu_fraction": 0.75,
+      "measured_gpu_fraction": 0.39559882246623385
+    },
+    {
+      "tag": "lfm2.5:8b-a1b-q4_K_M",
+      "size_bytes": 5156064416,
+      "active_ratio": 0.2048192771084337,
+      "ctx": 8192,
+      "est_tok_s": 91.43407877858444,
+      "measured_tok_s": 114.05922525271247,
+      "prefill_tok_s": 3652.3009495982465,
+      "est_gpu_fraction": 1,
+      "measured_gpu_fraction": 1
+    }
+  ]
+}

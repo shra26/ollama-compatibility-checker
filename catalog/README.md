@@ -43,6 +43,12 @@ quants of one model share an architecture.
   embedding weights every token uses, so it understates active parameters
   (Qwen3 30B-A3B would come out at 1.91B). It applies only to a new MoE entry
   added without the override; set the field when adding one.
+  A model card can understate it too: Granite 4.0 H Tiny 7B-A1B reads 21.6%
+  of its GGUF per token (all non-expert tensors plus 6 of 64 experts), which
+  is 1.5B, not the card's 1B, so its entry uses 1.5. LFM2.5 8B-A1B reads
+  20.7% (1.7B, not 1B) and uses 1.7; both were confirmed by bench runs. Summing tensor bytes the
+  same way confirms Qwen3 30B-A3B (10.3%) and Granite 4.0 H Small 32B-A9B
+  (27.2%) as listed.
 - **`bits` uses the model-card parameter count.** Small models with large
   vocabularies (Qwen3 0.6B/1.7B, Gemma 3 1B, Gemma 2 2B) show high bits per
   weight because embedding and output tensors are kept at higher precision or

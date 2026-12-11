@@ -96,7 +96,7 @@ func (r *Record) RefreshBandwidth() {
 		return
 	}
 	if r.GPU.Backend == "metal" {
-		if bw, ok := hw.LookupAppleBandwidth(r.GPU.Name); ok {
+		if bw, ok := hw.LookupAppleBandwidth(r.GPU.Name, r.RAMBytes); ok {
 			r.GPU.BandwidthGBs, r.GPU.BandwidthLowConfidence = bw, false
 		}
 		return

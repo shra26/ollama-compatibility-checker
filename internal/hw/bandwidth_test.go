@@ -46,19 +46,27 @@ func TestLookupGPUBandwidth(t *testing.T) {
 func TestLookupAppleBandwidth(t *testing.T) {
 	tests := []struct {
 		chip string
+		ram  uint64
 		want float64
 		ok   bool
 	}{
-		{"Apple M1", 68.25, true},
-		{"Apple M2 Pro", 200, true},
-		{"Apple M2 Max", 400, true},
-		{"Apple M3 Pro", 150, true},
-		{"Apple M4 Max", 546, true},
-		{"Apple M4", 120, true},
-		{"Intel(R) Core(TM) i9", 0, false},
+		{"Apple M1", 16 * gib, 68.25, true},
+		{"Apple M2 Pro", 32 * gib, 200, true},
+		{"Apple M2 Max", 64 * gib, 400, true},
+		{"Apple M3 Pro", 18 * gib, 150, true},
+		{"Apple M4 Max", 64 * gib, 546, true},
+		{"Apple M4", 16 * gib, 120, true},
+		{"Apple M5", 16 * gib, 153, true},
+		{"Apple M5 Pro", 24 * gib, 307, true},
+		{"Apple M5 Max", 36 * gib, 460, true},
+		{"Apple M5 Max", 48 * gib, 614, true},
+		{"Apple M6", 16 * gib, 153, true},
+		{"Apple M6", 24 * gib, 170, true},
+		{"Apple M6", 0, 170, true},
+		{"Intel(R) Core(TM) i9", 32 * gib, 0, false},
 	}
 	for _, tc := range tests {
-		got, ok := LookupAppleBandwidth(tc.chip)
+		got, ok := LookupAppleBandwidth(tc.chip, tc.ram)
 		if got != tc.want || ok != tc.ok {
 			t.Errorf("%q: got (%v,%v), want (%v,%v)", tc.chip, got, ok, tc.want, tc.ok)
 		}

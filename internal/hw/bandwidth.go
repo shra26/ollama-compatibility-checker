@@ -130,6 +130,22 @@ var appleBandwidth = map[string]float64{
 	"apple m4":       120,
 	"apple m4 pro":   273,
 	"apple m4 max":   546,
+	"apple m5":       153,
+	"apple m5 pro":   307,
+	"apple m5 max":   614, // 40-core GPU; see appleLowRAMBandwidth for 36 GB
+	"apple m6":       170, // 24 GB and up; see appleLowRAMBandwidth for 16 GB
+}
+
+// appleLowRAMBandwidth holds chips whose smallest memory configuration has
+// lower bandwidth: at or below maxRAM bytes the chip gets gbs instead of the
+// appleBandwidth value. The M5 Max with 36 GB is the 32-core GPU variant,
+// which the chip name alone does not tell apart from the 40-core one.
+var appleLowRAMBandwidth = map[string]struct {
+	maxRAM uint64
+	gbs    float64
+}{
+	"apple m5 max": {36 * gib, 460},
+	"apple m6":     {16 * gib, 153},
 }
 
 const gib = uint64(1) << 30
@@ -232,9 +248,29 @@ func LookupGPUBandwidth(vendor, name string, vramBytes uint64) (gbs float64, low
 }
 
 // LookupAppleBandwidth returns unified memory bandwidth for an Apple chip
-// string such as "Apple M2 Pro".
-func LookupAppleBandwidth(chip string) (gbs float64, ok bool) {
-	return longestMatch(appleBandwidth, chip)
+// string such as "Apple M2 Pro". ramBytes picks the right value for chips
+// whose bandwidth depends on the memory configuration; 0 means unknown.
+func LookupAppleBandwidth(chip string, ramBytes uint64) (gbs float64, ok bool) {
+	key := matchedKey(appleBandwidth, chip)
+	if key == "" {
+		return 0, false
+	}
+	if low, lok := appleLowRAMBandwidth[key]; lok && ramBytes != 0 && ramBytes <= low.maxRAM {
+		return low.gbs, true
+	}
+	return appleBandwidth[key], true
+}
+
+// matchedKey returns the longest table key contained in name, or "".
+func matchedKey(table map[string]float64, name string) string {
+	n := normalizeName(name)
+	best := ""
+	for k := range table {
+		if len(k) > len(best) && containsToken(n, k) {
+			best = k
+		}
+	}
+	return best
 }
 
 // RAMBandwidthFallback returns a conservative system RAM bandwidth in GB/s.
